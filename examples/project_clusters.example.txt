@@ -1,0 +1,5 @@
+# Cluster keys that represent protected projects, investigations, series, or products.
+project-alpha
+investigative-series-beta
+cross-border-project-gamma
+

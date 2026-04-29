@@ -1,0 +1,22 @@
+.DS_Store
+.env
+.venv/
+__pycache__/
+*.pyc
+
+# Generated working files.
+work/
+tmp/
+output/
+exports/
+logs/
+*.log
+
+# Production data should not be committed.
+*_export*.csv
+*_log*.csv
+*_actions*.csv
+*_summary*.json
+batch_requests*.jsonl
+batch_results*.jsonl
+

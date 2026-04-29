@@ -1,0 +1,6 @@
+cluster_key,pt_name,pt_slug,en_name,en_slug,es_name,es_slug,protected,notes
+climate,clima,clima,climate,climate,clima,clima,0,Example evergreen topic
+water,água,agua,water,water,agua,agua,0,Example translated subject
+project-alpha,Projeto Alpha,projeto-alpha,Project Alpha,project-alpha,Proyecto Alpha,proyecto-alpha,1,Example protected project or series
+indigenous_peoples,povos indígenas,povos-indigenas,indigenous peoples,indigenous-peoples,pueblos indígenas,pueblos-indigenas,0,Use the preferred archive label for each language
+

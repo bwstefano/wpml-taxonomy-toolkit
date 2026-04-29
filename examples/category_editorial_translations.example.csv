@@ -1,0 +1,5 @@
+trid,missing_language,suggested_name,suggested_slug,suggestion_status,reason
+1000,en,Example Category,example-category,approved,Editorial translation supplied by review.
+1000,es,Categoría de ejemplo,categoria-de-ejemplo,approved,Editorial translation supplied by review.
+2000,pt,,,held_for_rebind,This gap will be resolved by rebinding an existing category.
+

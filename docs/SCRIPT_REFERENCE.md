@@ -1,0 +1,174 @@
+# Script Reference
+
+This reference explains the reusable scripts included in the toolkit. The runbook explains the recommended order; this page explains what each script is for.
+
+## Main Python Scripts
+
+### `scripts/tag_cleanup_pipeline.py`
+
+Main taxonomy cleanup pipeline.
+
+Common subcommands:
+
+- `export`: normalize a CSV into the pipeline export schema.
+- `enrich`: add cluster, count, flag, glossary, and language metadata.
+- `spellcheck`: generate Hunspell-based spelling suggestions.
+- `translate`: generate OpenAI-assisted missing translation suggestions.
+- `generate-actions`: produce action, redirect, and summary artifacts.
+- `review`: split actions into approved and review-required CSVs.
+- `all`: run export, enrich, action generation, and review in one command.
+
+Use it for rename/reslug rounds, translation creation, safe cluster-level deletion candidates, and action review packages.
+
+### `scripts/post_tag_audit.py`
+
+OpenAI-assisted editorial audit workflow for post/tag relationships and tag quality.
+
+It can:
+
+- Prepare post/tag context from WP-CLI exports.
+- Build Batch API JSONL requests.
+- Submit, wait for, and download OpenAI Batch jobs.
+- Collect model outputs into review CSVs.
+- Build approved WordPress post/tag action CSVs.
+- Compare suggestion files from different models or prompts.
+
+It is designed to analyze title, summary, and opening paragraphs rather than full post bodies when cost or privacy minimization matters.
+
+### `scripts/build_semantic_merge_pretriage.py`
+
+Builds candidate semantic merge review batches for low-count clusters. It groups likely equivalents and produces editor-facing CSVs.
+
+### `scripts/build_semantic_merge_actions_from_decisions.py`
+
+Converts reviewed semantic merge decisions into executable action CSVs.
+
+### `scripts/build_low_count_cluster_overview.py`
+
+Summarizes the remaining low-count taxonomy clusters and can combine pretriage information to help prioritize editorial review.
+
+### `scripts/build_recovery_manifest.py`
+
+Compares a before export and an after export to recreate missing terms and restore post relationships from a known-good snapshot.
+
+### `scripts/build_realign_manifest.py`
+
+Builds actions to repair WPML translation-group alignment after recovery.
+
+### `scripts/consolidate_yoast_tag_redirects.py`
+
+Builds consolidated Yoast redirect manifests after taxonomy changes stabilize. It uses baseline/current exports plus action files and logs found under one or more search roots.
+
+### `scripts/make_yoast_410_csv.py`
+
+Creates a small Yoast `410` CSV from approved delete actions.
+
+### `scripts/category_audit.py`
+
+Audits category exports with a configurable vocabulary model. This is more site-specific than the tag pipeline and should be adapted before use.
+
+### `scripts/category_public_snapshot.py`
+
+Collects public category archive information through the WordPress REST API.
+
+### `scripts/build_category_review_decisions.py`
+
+Builds category review decisions and provisional action manifests from category audit outputs. It can use an optional term-label decision CSV for reviewed editorial label fixes or merge decisions.
+
+### `scripts/build_category_wpml_repair_plan.py`
+
+Builds WPML-aware category repair actions for split translation groups, same-language duplicates, legacy language rows, and reviewed label fixes.
+
+### `scripts/build_category_editorial_translation_batch.py`
+
+Fills category translation gaps from an editorial translation CSV and creates executable `create_translation` actions.
+
+### `scripts/build_category_create_translation_actions.py`
+
+Converts approved category translation suggestions into executable action CSV rows.
+
+### `scripts/build_category_hygiene_actions.py`
+
+Builds category hygiene action CSVs for legacy language rows, reviewed label fixes, and slug normalization. Optional config CSVs provide production-specific term IDs and labels.
+
+### `scripts/approve_category_wpml_plan.py`
+
+Promotes reviewed category repair actions and translation suggestions into staging-ready CSVs without embedding production-specific exceptions.
+
+### `scripts/prepare_round2_actions.py`
+
+Legacy helper for splitting an early review round into executable follow-up actions. It is kept because it documents the original staged workflow, but new projects usually start with `tag_cleanup_pipeline.py`.
+
+## Main WP-CLI Scripts
+
+### `wp-cli/export-tags.php`
+
+Exports WPML-aware tag data, including term IDs, term taxonomy IDs, language metadata, counts, object IDs, and archive URLs.
+
+### `wp-cli/apply-tag-actions.php`
+
+Applies taxonomy action CSVs. Supports dry-run mode and batches such as rename/reslug, merge, create translation, recovery, realignment, and delete.
+
+### `wp-cli/export-post-tag-context.php`
+
+Exports post context for the OpenAI relevance audit. It includes current tag IDs plus title, excerpt/summary, and opening paragraphs.
+
+### `wp-cli/apply-post-tag-actions.php`
+
+Applies approved post/tag relationship changes generated by `post_tag_audit.py`.
+
+### `wp-cli/audit-cross-language-tag-relationships.php`
+
+Audits posts for cross-language tag relationship anomalies.
+
+### `wp-cli/audit-zero-post-tag-groups.php`
+
+Audits WPML tag groups that appear to have no posts.
+
+### `wp-cli/repair-recovered-clusters.php`
+
+Repairs clusters after recovery by comparing baseline and recovery exports.
+
+### `wp-cli/inspect-recovery-posts.php`
+
+Inspects sample posts after recovery so editors can confirm restored relationships.
+
+### `wp-cli/normalize-ptpt-tags.php`
+
+Legacy helper for normalizing `pt-pt` tag language issues.
+
+### `wp-cli/repair-ptpt-term-links.php`
+
+Legacy helper for repairing `pt-pt` term links.
+
+### `wp-cli/export-categories.php`
+
+Exports category data for category audits.
+
+### `wp-cli/apply-category-actions.php`
+
+Applies reviewed category repair actions, including rename, merge, rebind translation, create translation, and convert legacy language actions.
+
+### `wp-cli/normalize-category-wpml-source-language.php`
+
+Normalizes WPML source-language metadata for category translation groups after repair rounds.
+
+### `wp-cli/recover-category-legacy-partial.php`
+
+Repairs or completes partial legacy category language operations using reviewed recovery action CSVs.
+
+## Partner Taxonomy Scripts
+
+### `partner-taxonomy/scripts/build_partner_unification_actions.py`
+
+Builds action, redirect, review, and summary files for migrating partner/source-like tags into a dedicated taxonomy.
+
+### `partner-taxonomy/scripts/build_partner_wpml_reactivation_assets.py`
+
+Builds translation plans, merge plans, exception review files, and redirects for reactivating WPML partner translations.
+
+The public version intentionally ships without site-specific hardcoded exceptions.
+
+### `partner-taxonomy/wp-cli/*.php`
+
+These scripts apply partner unification, export partner taxonomies, repair raw relationships, migrate matching tags, and clean up remaining source terms. Use the partner runbook before running them in production.

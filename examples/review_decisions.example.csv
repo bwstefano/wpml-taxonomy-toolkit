@@ -1,0 +1,5 @@
+action_id,review_status,notes
+term-101-reslug-slug,approved,Clear typo fix.
+term-202-merge_into,rejected,Related but not the same archive intent.
+term-303-create_translation-pt,needs_review,Check official Portuguese spelling.
+
